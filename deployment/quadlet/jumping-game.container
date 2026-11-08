@@ -6,6 +6,11 @@ ContainerName=jumping-game
 Image=localhost/jumping-game:latest
 PodmanArgs=--memory=256m
 PublishPort=8081:13370
+HealthCmd=node -e 'fetch("http://127.0.0.1:13370/").then(r=>process.exit(0)).catch(()=>process.exit(1))'
+HealthInterval=30s
+HealthRetries=3
+HealthStartPeriod=30s
+HealthOnFailure=restart
 
 [Service]
 Restart=always
