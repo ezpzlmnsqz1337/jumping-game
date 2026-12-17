@@ -156,15 +156,15 @@ export class EditorUI extends AbstractUI {
     const boundsSize = concreteMesh.getBoundingInfo().boundingBox.extendSize.scale(2);
     set('bounds', this.formatVector3(boundsSize));
 
-    const material = mesh.material as BABYLON.StandardMaterial | null;
+    const materials = this.getMeshMaterials(mesh.material);
+    const material = materials[0];
     if (material) {
+      const textureNames = materials
+        .map(mat => mat.diffuseTexture?.name || '')
+        .filter((name, index, names) => Boolean(name) && names.indexOf(name) === index);
       set('material-alpha', material.alpha?.toFixed(2) ?? 'n/a');
       set('material-roughness', material.roughness?.toFixed(2) ?? 'n/a');
-      if (material.diffuseTexture) {
-        set('material-texture', material.diffuseTexture.name || 'assigned');
-      } else {
-        set('material-texture', '-');
-      }
+      set('material-texture', textureNames.length > 0 ? textureNames.join(', ') : '-');
     } else {
       set('material-alpha', '-');
       set('material-roughness', '-');
@@ -215,7 +215,7 @@ export class EditorUI extends AbstractUI {
       set('trigger-debug', '-');
       set('trigger-camera', '-');
 
-      const wallSuffix = `${String(metadata.wallType)} | tex=${String(metadata.textureVariant || 'dark')}`;
+      const wallSuffix = `${String(metadata.wallType)} | tex=${String(metadata.textureVariant || 'rock')}`;
       set('mesh-type', `wall (${wallSuffix})`);
 
       const width = typeof opts.width === 'number' ? opts.width : undefined;
@@ -361,17 +361,35 @@ export class EditorUI extends AbstractUI {
     this.gizmoManager.gizmos.rotationGizmo!.updateGizmoRotationToMatchAttachedMesh = false;
   }
 
-  updateEditorSelection(newMesh: BABYLON.Nullable<BABYLON.AbstractMesh>) {
-    // restore old mesh alpha
-    const oldMaterial = this.oldMesh?.material;
-    if (oldMaterial) {
-      (oldMaterial as BABYLON.StandardMaterial).emissiveColor = BABYLON.Color3.Black();
+  private getMeshMaterials(
+    material: BABYLON.Nullable<BABYLON.Material>
+  ): BABYLON.StandardMaterial[] {
+    if (!material) return [];
+    if (material instanceof BABYLON.MultiMaterial) {
+      return material.subMaterials.filter((subMaterial): subMaterial is BABYLON.StandardMaterial =>
+        Boolean(subMaterial)
+      );
     }
+    return [material as BABYLON.StandardMaterial];
+  }
 
-    const material = newMesh?.material;
-    if (material) {
+  private setMeshHighlight(mesh: BABYLON.Nullable<BABYLON.AbstractMesh>, highlighted: boolean) {
+    if (!mesh) return;
+    // Terrain materials are shared between meshes, so highlight with a
+    // per-mesh overlay instead of mutating material.emissiveColor.
+    mesh.renderOverlay = highlighted;
+    if (highlighted) {
+      mesh.overlayColor = BABYLON.Color3.Blue();
+      mesh.overlayAlpha = 0.25;
+    }
+  }
+
+  updateEditorSelection(newMesh: BABYLON.Nullable<BABYLON.AbstractMesh>) {
+    this.setMeshHighlight(this.oldMesh, false);
+
+    if (newMesh?.material) {
       this.oldMesh = newMesh;
-      (material as BABYLON.StandardMaterial).emissiveColor = BABYLON.Color3.Blue();
+      this.setMeshHighlight(newMesh, true);
     }
   }
 

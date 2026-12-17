@@ -55,14 +55,14 @@ export const createLongJumps = (
         scene,
         level,
         'box',
-        { width: 8, depth, height, textureVariant: 'light' },
+        { width: 8, depth, height, textureVariant: 'wood' },
         new BABYLON.Vector3(initialJumpX, 0.3, initialJumpZ + spacing * i)
       ),
       new WallEntity(
         scene,
         level,
         'box',
-        { width: 8, depth, height, textureVariant: 'light' },
+        { width: 8, depth, height, textureVariant: 'wood' },
         new BABYLON.Vector3(
           initialJumpX - nextJumpLengthDelta - 17.5,
           0.3,

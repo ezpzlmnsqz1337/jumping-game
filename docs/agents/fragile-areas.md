@@ -18,6 +18,7 @@
 - **Camera triggers visibility toggle** has moved from Game Settings to the Editor tab content. The `toggleCameraTriggers()` method lives in `EditorUI` and iterates `scene.meshes` to toggle visibility of meshes with `debugType === 'camera-trigger'`. Uses `renderingCanvas?.focus()` (null-safe) to return focus after toggle.
 - **Level document trigger arrays must be initialized before `createWalls()`** in `game-level.ts` or camera triggers created during stage setup will be lost on export.
 - **Level import overwrites localStorage** and reloads the page. Validation via `isLevelDocument()` runs before saving to prevent corrupt state.
+- **Terrain materials are shared per scene** (`terrain-*`, `wall-material-rock*` in `src/assets/textures.ts`). Do not mutate a shared material for per-mesh effects (selection highlighting uses `mesh.renderOverlay` for every mesh); call `WallEntity.setTextureVariant()` to restyle a wall.
 
 ## Debug HUD (Player Info)
 

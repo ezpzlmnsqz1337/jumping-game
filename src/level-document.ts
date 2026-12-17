@@ -20,7 +20,7 @@ export interface SerializableCameraTarget {
   speed?: number;
 }
 
-export type TextureVariant = 'dark' | 'light' | 'red';
+export type TextureVariant = 'rock' | 'wood' | 'grass' | 'red' | 'dark' | 'light';
 
 export type SerializedTriggerKind = 'generic' | 'camera' | 'jump' | 'start' | 'end' | 'teleport';
 

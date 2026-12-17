@@ -1,5 +1,4 @@
 import * as BABYLON from '@babylonjs/core';
-import { getDarkTexture } from '../../assets/textures';
 import { WallEntity } from '../../entities/wall-entity';
 import { GameLevel } from '../../game-level';
 import { Trigger } from '../../triggers/trigger';
@@ -164,13 +163,6 @@ export const createBunnyHops = (scene: BABYLON.Scene, level: GameLevel) => {
     ),
   ];
 
-  walls.forEach(
-    wall =>
-      ((wall.mesh.material as BABYLON.StandardMaterial).diffuseTexture = getDarkTexture(
-        { uScale: 1, vScale: 1 },
-        scene
-      ))
-  );
   return walls;
 };
 
@@ -180,7 +172,13 @@ const createJump = (
   position: BABYLON.Vector3,
   height: number
 ) => {
-  const wall = new WallEntity(scene, level, 'box', { width: 2, depth: 2, height }, position);
+  const wall = new WallEntity(
+    scene,
+    level,
+    'box',
+    { width: 2, depth: 2, height, textureVariant: 'wood' },
+    position
+  );
   const jumpTrigger = new Trigger(scene, {
     isVisible: false,
     position: position.add(new BABYLON.Vector3(0, 2, 0)),

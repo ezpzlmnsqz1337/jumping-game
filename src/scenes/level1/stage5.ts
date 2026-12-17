@@ -100,7 +100,7 @@ export const createStage5 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 1, height: 0.2 },
+      { width: 0.8, depth: 1, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-11.66, 37.1, -8.45),
       new BABYLON.Quaternion(0.0, 0.3, -0.0, 0.96)
     ),
@@ -108,7 +108,7 @@ export const createStage5 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 1, height: 0.2 },
+      { width: 0.8, depth: 1, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-12.54, 38.3, -7.81),
       new BABYLON.Quaternion(0.0, 0.3, -0.0, 0.96)
     ),
@@ -116,7 +116,7 @@ export const createStage5 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 3, height: 0.2 },
+      { width: 0.8, depth: 3, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-9.35, 39.59, -8.94),
       new BABYLON.Quaternion(0.1, 0.0, 0.0, 1.0)
     ),
@@ -124,7 +124,7 @@ export const createStage5 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 1, height: 0.2 },
+      { width: 0.8, depth: 1, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-12.6, 40.6, -9.2)
     )
   );

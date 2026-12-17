@@ -24,7 +24,7 @@ import {
   type SerializedTrigger,
   type TextureVariant,
 } from './level-document';
-import { getDarkTexture, getLightTexture, getRedTexture } from './assets/textures';
+import { createGroundMaterial, detectGroundTextureVariant } from './assets/textures';
 import { FILTER_GROUP_GROUND } from './collission-groups';
 
 import { type QualityTier } from './quality';
@@ -247,12 +247,7 @@ export class GameLevel {
     const skyboxMesh = this.scene?.getMeshByName('skyBox');
     const groundMaterial = this.ground?.material as BABYLON.StandardMaterial | null;
     const groundTexture = groundMaterial?.diffuseTexture as BABYLON.Texture | null;
-    const groundTextureName = groundTexture?.name || '';
-
-    let textureVariant: 'dark' | 'light' | 'red' | undefined;
-    if (groundTextureName.includes('/light/')) textureVariant = 'light';
-    if (groundTextureName.includes('/red/')) textureVariant = 'red';
-    if (groundTextureName.includes('/dark/')) textureVariant = 'dark';
+    const textureVariant = detectGroundTextureVariant(groundMaterial);
 
     return {
       skyboxEnabled: Boolean(skyboxMesh),
@@ -307,8 +302,8 @@ export function createTemplateLevelDocument(name: string): LevelDocument {
     walls: [
       {
         wallType: 'ground',
-        opts: { width: 40, height: 1, depth: 40, textureVariant: 'light' as TextureVariant },
-        textureVariant: 'light',
+        opts: { width: 40, height: 1, depth: 40, textureVariant: 'grass' as TextureVariant },
+        textureVariant: 'grass',
         position: { x: 0, y: -0.5, z: 0 },
       },
     ],
@@ -338,9 +333,9 @@ export function createTemplateLevelDocument(name: string): LevelDocument {
       ground: {
         width: 40,
         height: 40,
-        textureVariant: 'light',
-        uScale: 20,
-        vScale: 20,
+        textureVariant: 'grass',
+        uScale: 10,
+        vScale: 10,
       },
     },
   };
@@ -366,19 +361,18 @@ export class DocumentLevel extends GameLevel {
     const scene = this.scene!;
     const serializedGround = this.doc.environment?.ground;
 
-    const groundMaterial = new BABYLON.StandardMaterial('groundMaterial', scene);
-    const uScale = serializedGround?.uScale ?? 20;
-    const vScale = serializedGround?.vScale ?? 20;
-    const textureVariant = serializedGround?.textureVariant ?? 'dark';
-
-    if (textureVariant === 'light') {
-      groundMaterial.diffuseTexture = getLightTexture({ uScale, vScale }, scene);
-    } else if (textureVariant === 'red') {
-      groundMaterial.diffuseTexture = getRedTexture({ uScale, vScale }, scene);
-    } else {
-      groundMaterial.diffuseTexture = getDarkTexture({ uScale, vScale }, scene);
-    }
-    groundMaterial.roughness = serializedGround?.roughness ?? 0.7;
+    const uScale = serializedGround?.uScale ?? 10;
+    const vScale = serializedGround?.vScale ?? 10;
+    const groundMaterial = createGroundMaterial(
+      serializedGround?.textureVariant,
+      {
+        uScale,
+        vScale,
+        roughness: serializedGround?.roughness ?? 0.7,
+        color: serializedGround?.color ? deserializeColor3(serializedGround.color) : undefined,
+      },
+      scene
+    );
 
     this.ground = BABYLON.MeshBuilder.CreateGround(
       'ground',
@@ -519,6 +513,9 @@ export class DocumentLevel extends GameLevel {
   protected createLights() {
     const scene = this.scene!;
     const hemiLight = new BABYLON.HemisphericLight('light', new BABYLON.Vector3(0, 1, 0), scene);
+    hemiLight.intensity = 0.95;
+    hemiLight.diffuse = new BABYLON.Color3(1, 0.96, 0.88);
+    hemiLight.groundColor = new BABYLON.Color3(0.38, 0.44, 0.52);
     this.lights = [hemiLight];
   }
 

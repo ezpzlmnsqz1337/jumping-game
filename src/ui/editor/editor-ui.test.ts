@@ -207,21 +207,47 @@ describe('EditorUI', () => {
   it('updateEditorSelection restores previous mesh and highlights new one', () => {
     const ui = createUi();
 
-    const oldMaterial = { emissiveColor: BABYLON.Color3.Blue() } as BABYLON.StandardMaterial;
-    const newMaterial = { emissiveColor: BABYLON.Color3.Black() } as BABYLON.StandardMaterial;
-    const oldMesh = { material: oldMaterial } as unknown as BABYLON.AbstractMesh;
-    const newMesh = { material: newMaterial } as unknown as BABYLON.AbstractMesh;
+    const oldMesh = {
+      material: {},
+      renderOverlay: true,
+      overlayColor: BABYLON.Color3.Blue(),
+      overlayAlpha: 0.25,
+    } as unknown as BABYLON.AbstractMesh;
+    const newMesh = {
+      material: {},
+      renderOverlay: false,
+      overlayColor: BABYLON.Color3.Black(),
+      overlayAlpha: 0,
+    } as unknown as BABYLON.AbstractMesh;
 
     ui.oldMesh = oldMesh;
     ui.updateEditorSelection(newMesh);
 
-    expect(oldMaterial.emissiveColor.r).toBe(BABYLON.Color3.Black().r);
-    expect(oldMaterial.emissiveColor.g).toBe(BABYLON.Color3.Black().g);
-    expect(oldMaterial.emissiveColor.b).toBe(BABYLON.Color3.Black().b);
-    expect(newMaterial.emissiveColor.r).toBe(BABYLON.Color3.Blue().r);
-    expect(newMaterial.emissiveColor.g).toBe(BABYLON.Color3.Blue().g);
-    expect(newMaterial.emissiveColor.b).toBe(BABYLON.Color3.Blue().b);
+    expect(oldMesh.renderOverlay).toBe(false);
+    expect(newMesh.renderOverlay).toBe(true);
+    expect(newMesh.overlayColor.equals(BABYLON.Color3.Blue())).toBe(true);
     expect(ui.oldMesh).toBe(newMesh);
+  });
+
+  it('updateEditorSelection does not mutate shared material emissiveColor', () => {
+    const ui = createUi();
+
+    const sharedMaterial = {
+      emissiveColor: BABYLON.Color3.Black(),
+    } as BABYLON.StandardMaterial;
+    const oldMesh = {
+      material: sharedMaterial,
+      renderOverlay: true,
+    } as unknown as BABYLON.AbstractMesh;
+    const newMesh = {
+      material: sharedMaterial,
+      renderOverlay: false,
+    } as unknown as BABYLON.AbstractMesh;
+
+    ui.oldMesh = oldMesh;
+    ui.updateEditorSelection(newMesh);
+
+    expect(sharedMaterial.emissiveColor.equals(BABYLON.Color3.Black())).toBe(true);
   });
 
   it('updateSelectedMeshInfo resets fields when no mesh is selected', () => {

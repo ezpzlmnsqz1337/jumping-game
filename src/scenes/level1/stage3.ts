@@ -101,28 +101,28 @@ export const createStage3 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 12.7, -8)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 13.1, -10)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 13.6, -12)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 14, -14.5)
     ),
     // back side
@@ -130,28 +130,28 @@ export const createStage3 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(13, 14.7, -16.4)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(11, 15.1, -16.4)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(9, 15.6, -16.4)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(6.5, 16.3, -16.4)
     ),
     // right side
@@ -159,28 +159,28 @@ export const createStage3 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(5.5, 17, -14.5)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(5.5, 17.5, -12)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(5.5, 18.1, -10)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(5.5, 18.7, -8)
     ),
     // front side
@@ -188,28 +188,28 @@ export const createStage3 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(7.5, 19.1, -7.6)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.3, depth: 0.8, height: 0.2 },
+      { width: 0.3, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(9.3, 19.6, -7.6)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(11, 20, -7.6)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(13, 20.5, -7.6)
     ),
     // left side
@@ -217,21 +217,21 @@ export const createStage3 = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 21, -10)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 0.8, depth: 0.8, height: 0.2 },
+      { width: 0.8, depth: 0.8, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(14.4, 21.4, -13)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 5.8, depth: 0.5, height: 0.2 },
+      { width: 5.8, depth: 0.5, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(8.1, 21.4, -13)
     )
   );

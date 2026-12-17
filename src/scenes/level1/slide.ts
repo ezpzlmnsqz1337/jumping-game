@@ -12,7 +12,7 @@ export const createSlide = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 9, depth: 0.5, height: 42, friction: 0.1 },
+      { width: 9, depth: 0.5, height: 42, friction: 0.1, textureVariant: 'wood' },
       new BABYLON.Vector3(-10.0, 19.83, 18.88),
       new BABYLON.Quaternion(-0.15, 0.0, 0.0, 0.99)
     ),
@@ -55,14 +55,14 @@ export const createSlide = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 15, depth: 0.2, height: 0.2 },
+      { width: 15, depth: 0.2, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-28.37, 7.77, 18.04)
     ),
     new WallEntity(
       scene,
       level,
       'box',
-      { width: 15, depth: 0.2, height: 0.2 },
+      { width: 15, depth: 0.2, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-28.37, 7.77, 5.54)
     ),
     // bunker
@@ -133,7 +133,7 @@ export const createSlide = (scene: BABYLON.Scene, level: GameLevel) => {
       scene,
       level,
       'box',
-      { width: 15, depth: 25, height: 0.2 },
+      { width: 15, depth: 25, height: 0.2, textureVariant: 'wood' },
       new BABYLON.Vector3(-42.95, 9.62, 11.81)
     ) // roof
   );

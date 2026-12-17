@@ -46,6 +46,7 @@
 - `public/assets/ui/editor/` in-game level editor UI (tabbed: Editor / Mesh Info / Camera). Editor tab includes camera-triggers visibility toggle and level info rows (name, walls, triggers).
 - `public/assets/ui/player-info/` debug HUD panel. Toggled via F2 or backtick. Shows FPS, vertical/horizontal speed, and MOVING/JUMPING status badges. Starts hidden; state syncs with the game-settings checkbox.
 - `public/` assets, UI html/css fragments, textures, models, sounds.
+- Terrain textures/materials: `src/assets/textures.ts` maps wall/ground variants (`rock`, `wood`, `grass`, `red`; legacy `dark`/`light`) to shared textured materials from `public/assets/textures/{grass,rock,wood}` (Poly Haven CC0, credited in `public/assets/textures/CREDITS.md`). Rock walls use grass on floor faces via `MultiMaterial`; bridges/jumps use wood.
 - CSS design tokens (defined once in `src/style.css` on `body`):
   - `--color-*` semantic color variables.
   - `--font-size-ui-*` scale from `xs` (0.8rem) to `6xl` (3rem).

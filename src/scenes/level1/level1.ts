@@ -1,6 +1,6 @@
 import * as BABYLON from '@babylonjs/core';
 import earcut from 'earcut';
-import { getDarkTexture, getLightTexture, getRedTexture } from '../../assets/textures';
+import { createGroundMaterial } from '../../assets/textures';
 import { FILTER_GROUP_GROUND } from '../../collission-groups';
 import { SpawnPointEntity } from '../../entities/spawn-point-entity';
 import { WallEntity, WallType } from '../../entities/wall-entity';
@@ -123,9 +123,7 @@ export class Level1 extends GameLevel {
 
     if (!hasTextureVariant) {
       longJumpWalls.forEach(wall => {
-        wall.textureVariant = 'light' as TextureVariant;
-        const material = wall.mesh.material as BABYLON.StandardMaterial;
-        material.diffuseTexture = getLightTexture({ uScale: 1, vScale: 1 }, scene);
+        wall.setTextureVariant('wood' as TextureVariant);
       });
     }
 
@@ -182,23 +180,18 @@ export class Level1 extends GameLevel {
     const levelDocument = this.getSerializedDocument();
     const serializedGround = levelDocument?.environment?.ground;
 
-    const groundMaterial = new BABYLON.StandardMaterial('groundMaterial');
-    groundMaterial.diffuseColor = serializedGround?.color
-      ? deserializeColor3(serializedGround.color)
-      : new BABYLON.Color3(0.7, 0.7, 0.7);
-    groundMaterial.roughness = serializedGround?.roughness ?? 0.7;
-
-    const uScale = serializedGround?.uScale ?? 20;
-    const vScale = serializedGround?.vScale ?? 20;
-    const textureVariant = serializedGround?.textureVariant ?? 'dark';
-
-    if (textureVariant === 'light') {
-      groundMaterial.diffuseTexture = getLightTexture({ uScale, vScale }, this.scene!);
-    } else if (textureVariant === 'red') {
-      groundMaterial.diffuseTexture = getRedTexture({ uScale, vScale }, this.scene!);
-    } else {
-      groundMaterial.diffuseTexture = getDarkTexture({ uScale, vScale }, this.scene!);
-    }
+    const uScale = serializedGround?.uScale ?? 25;
+    const vScale = serializedGround?.vScale ?? 25;
+    const groundMaterial = createGroundMaterial(
+      serializedGround?.textureVariant,
+      {
+        uScale,
+        vScale,
+        roughness: serializedGround?.roughness ?? 0.7,
+        color: serializedGround?.color ? deserializeColor3(serializedGround.color) : undefined,
+      },
+      this.scene!
+    );
 
     this.ground = BABYLON.MeshBuilder.CreateGround(
       'ground',
@@ -271,8 +264,7 @@ export class Level1 extends GameLevel {
     ];
 
     // last wall red
-    (this.walls[this.walls.length - 2].mesh.material as BABYLON.StandardMaterial).diffuseTexture =
-      getRedTexture({ uScale: 1, vScale: 1 }, scene);
+    this.walls[this.walls.length - 2].setTextureVariant('red');
   }
 
   protected createSpawnPoints() {
@@ -474,9 +466,13 @@ export class Level1 extends GameLevel {
     const player = this.player!;
 
     const hemiLight = new BABYLON.HemisphericLight('light', new BABYLON.Vector3(0, 1, 0), scene);
+    hemiLight.intensity = 0.95;
+    hemiLight.diffuse = new BABYLON.Color3(1, 0.96, 0.88);
+    hemiLight.groundColor = new BABYLON.Color3(0.38, 0.44, 0.52);
 
     const light1 = new BABYLON.PointLight('pointLight', new BABYLON.Vector3(-6, 6, 0), scene);
-    light1.intensity = 0.4;
+    light1.intensity = 0.45;
+    light1.diffuse = new BABYLON.Color3(1, 0.93, 0.82);
     light1.shadowMinZ = 0.1;
     light1.shadowMaxZ = 100;
 
