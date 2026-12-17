@@ -16,6 +16,9 @@ export const createSounds = (scene: BABYLON.Scene) => {
     openLobby(scene),
     jump(scene),
     land(scene),
+    landWood(scene),
+    wallHit(scene),
+    wallHitWood(scene),
   ] as BABYLON.Sound[];
 };
 
@@ -87,6 +90,24 @@ const jump = (scene: BABYLON.Scene, opts?: BABYLON.ISoundOptions) =>
 
 const land = (scene: BABYLON.Scene, opts?: BABYLON.ISoundOptions) =>
   new BABYLON.Sound('land', './assets/sounds/land.wav', scene, null, {
-    volume: 0.25,
+    volume: 0.12,
+    ...opts,
+  });
+
+const landWood = (scene: BABYLON.Scene, opts?: BABYLON.ISoundOptions) =>
+  new BABYLON.Sound('land-wood', './assets/sounds/land-wood.wav', scene, null, {
+    volume: 0.12,
+    ...opts,
+  });
+
+const wallHit = (scene: BABYLON.Scene, opts?: BABYLON.ISoundOptions) =>
+  new BABYLON.Sound('wall-hit', './assets/sounds/wall-hit.wav', scene, null, {
+    volume: 0.1,
+    ...opts,
+  });
+
+const wallHitWood = (scene: BABYLON.Scene, opts?: BABYLON.ISoundOptions) =>
+  new BABYLON.Sound('wall-hit-wood', './assets/sounds/land-wood.wav', scene, null, {
+    volume: 0.08,
     ...opts,
   });

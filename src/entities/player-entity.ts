@@ -1,6 +1,7 @@
 import * as BABYLON from '@babylonjs/core';
 import { isPlayerColor, PlayerColor } from '../assets/colors';
 import { getModel } from '../assets/models';
+import { ImpactSurface, LandingDustEffect } from '../effects/landing-dust';
 import {
   FILTER_GROUP_PLAYER,
   FILTER_MASK_PLAYER_NO_COLLISSIONS,
@@ -29,7 +30,11 @@ export class PlayerEntity extends GameEntity {
   color = 'blue';
   status: PlayerStatus = 'in_lobby';
   collisionEnabled = true;
+  private lastFrameVelocityX = 0;
   private lastFrameVelocityY = 0;
+  private lastFrameVelocityZ = 0;
+  private lastWallHitSoundAt = 0;
+  private landingDust: LandingDustEffect | null = null;
 
   constructor(
     nickname: string = 'player',
@@ -77,14 +82,42 @@ export class PlayerEntity extends GameEntity {
       : FILTER_MASK_PLAYER_NO_COLLISSIONS;
     this.physics.shape.filterCollideMask = playerMask;
 
-    // Remember the pre-collision vertical speed for impact-scaled landing sounds.
+    // Remember the pre-collision velocity for impact sounds.
     this.scene.onBeforeRenderObservable.add(() => {
-      this.lastFrameVelocityY = this.physics.body.getLinearVelocity().y;
+      const velocity = this.physics.body.getLinearVelocity();
+      this.lastFrameVelocityX = velocity.x;
+      this.lastFrameVelocityY = velocity.y;
+      this.lastFrameVelocityZ = velocity.z;
     });
   }
 
   private playSound(name: string) {
     this.scene.sounds?.find(sound => sound.name === name)?.play();
+  }
+
+  private getImpactSurface(node: BABYLON.Node, contact: 'floor' | 'wall'): ImpactSurface {
+    const mesh = node as BABYLON.Mesh;
+    const materialMetadata = mesh.material?.metadata as
+      | { terrainKind?: string; textureVariant?: string }
+      | undefined;
+    const metadata = mesh.metadata as { textureVariant?: string } | undefined;
+    const variant = metadata?.textureVariant ?? materialMetadata?.textureVariant;
+    const terrainKind = materialMetadata?.terrainKind;
+
+    if (variant === 'wood' || variant === 'light' || terrainKind === 'wood') return 'wood';
+    if (variant === 'grass' || terrainKind === 'grass') return 'grass';
+    if (variant === 'red' || variant === 'rock' || variant === 'dark' || terrainKind === 'rock') {
+      // Rock walls have grass on their top faces; their sides are stone.
+      return contact === 'floor' ? 'grass' : 'stone';
+    }
+    return contact === 'floor' ? 'grass' : 'stone';
+  }
+
+  private getLandingDust(): LandingDustEffect {
+    if (!this.landingDust) {
+      this.landingDust = new LandingDustEffect(this.scene);
+    }
+    return this.landingDust;
   }
 
   async changeColor(color: string) {
@@ -141,9 +174,24 @@ export class PlayerEntity extends GameEntity {
         const impactSpeed = Math.abs(this.lastFrameVelocityY);
         this.jumping = false;
         if (impactSpeed >= 2.5) {
-          this.playSound('land');
+          const surface = this.getImpactSurface(collidedAgainstNode, 'floor');
+          this.playSound(surface === 'wood' ? 'land-wood' : 'land');
+          const impactPosition = collisionEvent.point
+            ? collisionEvent.point.clone()
+            : this.mesh.getAbsolutePosition().add(new BABYLON.Vector3(0, -0.18, 0));
+          this.getLandingDust().burst(impactPosition, surface);
         }
       } else {
+        const isWall = ['ground', 'wall'].includes(collidedAgainstNode.name);
+        if (isWall) {
+          const horizontalSpeed = Math.hypot(this.lastFrameVelocityX, this.lastFrameVelocityZ);
+          const now = Date.now();
+          if (horizontalSpeed >= 0.35 && now - this.lastWallHitSoundAt >= 200) {
+            this.lastWallHitSoundAt = now;
+            const surface = this.getImpactSurface(collidedAgainstNode, 'wall');
+            this.playSound(surface === 'wood' ? 'wall-hit-wood' : 'wall-hit');
+          }
+        }
         const power = ['ground', 'wall'].includes(collidedAgainstNode.name) ? 1 : 5;
         // push player away
         this.physics.body.applyImpulse(
