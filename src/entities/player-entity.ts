@@ -29,6 +29,7 @@ export class PlayerEntity extends GameEntity {
   color = 'blue';
   status: PlayerStatus = 'in_lobby';
   collisionEnabled = true;
+  private lastFrameVelocityY = 0;
 
   constructor(
     nickname: string = 'player',
@@ -75,6 +76,15 @@ export class PlayerEntity extends GameEntity {
       ? FILTER_MASK_PLAYER_WITH_COLLISSIONS
       : FILTER_MASK_PLAYER_NO_COLLISSIONS;
     this.physics.shape.filterCollideMask = playerMask;
+
+    // Remember the pre-collision vertical speed for impact-scaled landing sounds.
+    this.scene.onBeforeRenderObservable.add(() => {
+      this.lastFrameVelocityY = this.physics.body.getLinearVelocity().y;
+    });
+  }
+
+  private playSound(name: string) {
+    this.scene.sounds?.find(sound => sound.name === name)?.play();
   }
 
   async changeColor(color: string) {
@@ -128,7 +138,11 @@ export class PlayerEntity extends GameEntity {
       const upCollission = collisionEvent.normal?.dot(BABYLON.Vector3.Up()) ?? -1;
       // console.log('upCollission', upCollission);
       if (upCollission < -0.9 && upCollission > -1.1) {
+        const impactSpeed = Math.abs(this.lastFrameVelocityY);
         this.jumping = false;
+        if (impactSpeed >= 2.5) {
+          this.playSound('land');
+        }
       } else {
         const power = ['ground', 'wall'].includes(collidedAgainstNode.name) ? 1 : 5;
         // push player away
@@ -144,6 +158,7 @@ export class PlayerEntity extends GameEntity {
     if (!this.mesh) return;
     this.jumping = true;
     this.moving = true;
+    this.playSound('jump');
 
     this.physics.body.applyImpulse(
       BABYLON.Vector3.Up().scale(this.jumpingPower),
