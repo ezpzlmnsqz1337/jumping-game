@@ -5,8 +5,8 @@
 - Project: Babylon.js 3D jumping game (time-attack).
 - Core loop: move, rotate, jump as a cube character and reach finish as fast as possible.
 - Timing logic: start trigger resets/starts run, end trigger stops run.
-- Extra systems: replay ghost (best run), multiplayer, chat, UI overlays, teleports, camera switching, sounds.
-- Status: playable, with recent stabilization work completed for trigger/timer orchestration, remote-player interpolation + bounded extrapolation, anti-cheat validation, replay validation/metadata, and first-pass physics/camera robustness.
+- Extra systems: replay ghost (best run), multiplayer, chat, UI overlays, teleports, single-camera orbit/follow modes with spring-arm collision, sounds.
+- Status: playable, with recent stabilization work completed for trigger/timer orchestration, remote-player interpolation + bounded extrapolation, anti-cheat validation, replay validation/metadata, and the unified spring-arm camera rig.
 
 ## Tech Stack
 

@@ -1,7 +1,7 @@
 # Known Fragile Areas
 
 - Multiplayer physics consistency and collision behavior are improved but still sensitive under lag spikes and packet gaps.
-- Camera system has better mode handoff controls, but edge-case clipping can still appear in dense geometry.
+- **Camera spring arm**: one `MyArcRotateCamera` (`src/cameras/arc-rotate-camera.ts`) handles orbit and follow modes. Obstruction is resolved by the pure `SpringArm` in `src/cameras/camera-rig.ts`: it probes from the player pivot toward the desired pose, pulls in immediately, tilts toward top-down when squeezed, and eases back out only after a clearance dwell. Do not reintroduce position-feedback avoidance or stock `ArcRotateCamera.checkCollisions`; keep logical `alpha`/`beta`/`radius` separate from the effective render pose. Follow mode ignores camera triggers and is suspended by lobby and editor edit mode; editor free camera (`lockedTarget == null`) bypasses the spring arm.
 - Player collision toggle in multiplayer is gameplay-useful but technically fragile.
 - Ghost replay/demo now validates payload shape/version and migrates legacy data, but metadata/source fields can still regress if future formats diverge without migration updates.
 - Trigger ordering (start/end/reset/teleport) is centralized, but can regress if new trigger paths bypass GameLevel transition methods.

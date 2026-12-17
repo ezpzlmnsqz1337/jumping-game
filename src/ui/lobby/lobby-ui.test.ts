@@ -13,6 +13,7 @@ type TestCamera = {
   beta: number;
   radius: number;
   useAutoRotationBehavior: boolean;
+  followModeEnabled?: boolean;
   setMoveToTarget: (alpha: number, beta: number, radius: number, frames: number) => void;
 };
 
@@ -253,6 +254,50 @@ describe('LobbyUI', () => {
     ui.closeLobby();
 
     expect(toggleFollowCamera).toHaveBeenCalledTimes(1);
+    expect(ui.switchCameraOnClose).toBe(false);
+  });
+
+  it('openLobby suspends follow mode and closeLobby restores it', async () => {
+    const { default: gameRoot } = await import('../../game-root');
+    const { LobbyUI } = await import('./lobby-ui');
+
+    const toggleFollowCamera = vi.fn();
+    gameRoot.uiManager = {
+      timerUI: { show: vi.fn() },
+      timeTableUI: { show: vi.fn() },
+      gameSettingsUI: { show: vi.fn(), toggleFollowCamera },
+      editorUI: { show: vi.fn() },
+      chatUI: { show: vi.fn(), rootElement: document.createElement('div') },
+      playerInfoUI: { show: vi.fn(), rootElement: document.createElement('div') },
+    } as never;
+
+    const camera: TestCamera = {
+      name: 'arcCamera',
+      alpha: 1,
+      beta: 1,
+      radius: 6,
+      useAutoRotationBehavior: false,
+      followModeEnabled: true,
+      setMoveToTarget: vi.fn(),
+    };
+
+    const player: LobbyTestPlayer = {
+      status: 'playing',
+      color: 'blue',
+      changeNickname: vi.fn(),
+    };
+
+    const ui = new LobbyUI({ activeCamera: camera, sounds: [] } as never, player as never);
+    ui.open = false;
+    ui.lobbyDiv = document.createElement('div');
+    ui.lobbyButtonDiv = document.createElement('div');
+
+    ui.openLobby();
+    expect(toggleFollowCamera).toHaveBeenCalledTimes(1);
+    expect(ui.switchCameraOnClose).toBe(true);
+
+    ui.closeLobby();
+    expect(toggleFollowCamera).toHaveBeenCalledTimes(2);
     expect(ui.switchCameraOnClose).toBe(false);
   });
 

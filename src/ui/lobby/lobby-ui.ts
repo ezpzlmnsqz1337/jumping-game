@@ -51,11 +51,11 @@ export class LobbyUI extends AbstractUI {
     this.lobbyButtonDiv.style.display = 'none';
     this.open = true;
 
-    if (this.scene.activeCamera!.name === 'followCamera') {
+    const camera = this.scene.activeCamera as MyArcRotateCamera;
+    if (camera.followModeEnabled) {
       gameRoot.uiManager?.gameSettingsUI.toggleFollowCamera();
       this.switchCameraOnClose = true;
     }
-    const camera = this.scene.activeCamera as MyArcRotateCamera;
     camera.useAutoRotationBehavior = true;
     this.lastCameraRadius = camera.radius;
     camera.setMoveToTarget(camera.alpha + 0.01, camera.beta + 0.01, 3, 50);

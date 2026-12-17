@@ -6,8 +6,8 @@ type SettingsPlayer = {
 
 type SettingsCamera = {
   automaticCameraEnabled?: boolean;
-  storeState: () => void;
-  restoreState: () => void;
+  followModeEnabled?: boolean;
+  setFollowMode?: (enabled: boolean) => void;
 };
 
 describe('GameSettingsUI', () => {
@@ -27,8 +27,6 @@ describe('GameSettingsUI', () => {
 
     const activeCamera: SettingsCamera = {
       automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
     };
 
     const scene = { activeCamera };
@@ -45,29 +43,17 @@ describe('GameSettingsUI', () => {
     expect(ui.automaticCameraCheckBox.checked).toBe(false);
   });
 
-  it('toggleFollowCamera switches active camera and syncs checkboxes', async () => {
+  it('toggleFollowCamera toggles follow mode on the active camera', async () => {
     const { GameSettingsUI } = await import('./game-settings-ui');
 
-    const arcRotateCamera: SettingsCamera = {
+    const activeCamera: SettingsCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
+      followModeEnabled: false,
+      setFollowMode: vi.fn((enabled: boolean) => {
+        activeCamera.followModeEnabled = enabled;
+      }),
     };
-    const followCamera: SettingsCamera = {
-      automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
-    };
-
-    const scene = {
-      activeCamera: arcRotateCamera,
-      getCameraByName: (name: string) =>
-        name === 'arcRotateCamera'
-          ? arcRotateCamera
-          : name === 'followCamera'
-            ? followCamera
-            : null,
-    };
+    const scene = { activeCamera };
 
     const ui = new GameSettingsUI(scene as never, { collisionEnabled: true } as never);
     ui.followCameraCheckBox = document.createElement('input');
@@ -75,21 +61,21 @@ describe('GameSettingsUI', () => {
 
     ui.toggleFollowCamera();
 
-    expect(scene.activeCamera).toBe(followCamera);
+    expect(scene.activeCamera).toBe(activeCamera);
+    expect(activeCamera.followModeEnabled).toBe(true);
+    expect(activeCamera.setFollowMode).toHaveBeenCalledWith(true);
     expect(ui.followCameraEnabled).toBe(true);
     expect(ui.followCameraCheckBox.checked).toBe(true);
-    expect(ui.automaticCameraCheckBox.checked).toBe(false);
-    expect(arcRotateCamera.storeState).toHaveBeenCalledTimes(1);
-    expect(followCamera.restoreState).toHaveBeenCalledTimes(1);
+    expect(ui.automaticCameraCheckBox.checked).toBe(true);
 
     ui.toggleFollowCamera();
 
-    expect(scene.activeCamera).toBe(arcRotateCamera);
+    expect(scene.activeCamera).toBe(activeCamera);
+    expect(activeCamera.followModeEnabled).toBe(false);
+    expect(activeCamera.setFollowMode).toHaveBeenCalledWith(false);
     expect(ui.followCameraEnabled).toBe(false);
     expect(ui.followCameraCheckBox.checked).toBe(false);
     expect(ui.automaticCameraCheckBox.checked).toBe(true);
-    expect(followCamera.storeState).toHaveBeenCalledTimes(1);
-    expect(arcRotateCamera.restoreState).toHaveBeenCalledTimes(1);
   });
 
   it('togglePlayerInfo delegates visibility to PlayerInfo UI', async () => {
@@ -196,23 +182,13 @@ describe('GameSettingsUI', () => {
 
     const arcRotateCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
-    };
-    const followCamera = {
-      automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
+      followModeEnabled: false,
+      setFollowMode: vi.fn(),
     };
 
     const scene = {
       activeCamera: arcRotateCamera,
-      getCameraByName: (name: string) =>
-        name === 'arcRotateCamera'
-          ? arcRotateCamera
-          : name === 'followCamera'
-            ? followCamera
-            : null,
+      getCameraByName: vi.fn(),
       meshes: [],
     };
 
@@ -346,8 +322,6 @@ describe('GameSettingsUI', () => {
     const saveSpy = vi.spyOn(GameStorage, 'saveGameSettings');
     const activeCamera: SettingsCamera = {
       automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
     };
     const scene = { activeCamera };
     gameRoot.gameSettings = { nickname: 'test', color: 'blue' };
@@ -366,25 +340,12 @@ describe('GameSettingsUI', () => {
     const { GameSettingsUI } = await import('./game-settings-ui');
 
     const saveSpy = vi.spyOn(GameStorage, 'saveGameSettings');
-    const arcRotateCamera: SettingsCamera = {
+    const activeCamera: SettingsCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
+      followModeEnabled: false,
+      setFollowMode: vi.fn(),
     };
-    const followCamera: SettingsCamera = {
-      automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
-    };
-    const scene = {
-      activeCamera: arcRotateCamera,
-      getCameraByName: (name: string) =>
-        name === 'arcRotateCamera'
-          ? arcRotateCamera
-          : name === 'followCamera'
-            ? followCamera
-            : null,
-    };
+    const scene = { activeCamera };
     gameRoot.gameSettings = { nickname: 'test', color: 'blue' };
     const ui = new GameSettingsUI(scene as never, { collisionEnabled: true } as never);
     ui.followCameraCheckBox = document.createElement('input');
@@ -454,8 +415,6 @@ describe('GameSettingsUI', () => {
 
     const activeCamera: SettingsCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
     };
     const scene = {
       activeCamera: activeCamera,
@@ -497,24 +456,16 @@ describe('GameSettingsUI', () => {
       </div>
     `;
 
-    const arcRotateCamera: SettingsCamera = {
+    const activeCamera: SettingsCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
-    };
-    const followCamera: SettingsCamera = {
-      automaticCameraEnabled: false,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
+      followModeEnabled: false,
+      setFollowMode: vi.fn((enabled: boolean) => {
+        activeCamera.followModeEnabled = enabled;
+      }),
     };
     const scene = {
-      activeCamera: arcRotateCamera,
-      getCameraByName: (name: string) =>
-        name === 'arcRotateCamera'
-          ? arcRotateCamera
-          : name === 'followCamera'
-            ? followCamera
-            : null,
+      activeCamera,
+      getCameraByName: vi.fn(),
       meshes: [],
     };
     const player = { collisionEnabled: true };
@@ -533,6 +484,7 @@ describe('GameSettingsUI', () => {
     await ui.bindUI();
 
     expect(ui.followCameraEnabled).toBe(true);
+    expect(activeCamera.followModeEnabled).toBe(true);
     expect(toggleFollowSpy).toHaveBeenCalledTimes(1);
   });
 
@@ -773,8 +725,8 @@ describe('GameSettingsUI', () => {
 
     const arcRotateCamera: SettingsCamera = {
       automaticCameraEnabled: true,
-      storeState: vi.fn(),
-      restoreState: vi.fn(),
+      followModeEnabled: false,
+      setFollowMode: vi.fn(),
     };
     const scene = {
       activeCamera: arcRotateCamera,

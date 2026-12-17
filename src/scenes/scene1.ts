@@ -13,7 +13,6 @@ import { MultiplayerSession } from '../multiplayer-session.ts';
 import { GameLevel } from '../game-level.ts';
 import { GameStorage } from '../game-storage.ts';
 import { ArcRotateCameraOptions, MyArcRotateCamera } from '../cameras/arc-rotate-camera.ts';
-import { FollowCameraOptions, MyFollowCamera } from '../cameras/follow-camera.ts';
 import { hardwareScalingCapForTier } from '../quality.ts';
 
 const ENABLE_EDITOR = import.meta.env.DEV;
@@ -24,11 +23,6 @@ const arcRotateCameraOptions: ArcRotateCameraOptions = {
   alpha: 1,
   beta: 1,
   radius: 6,
-};
-
-const followCameraOptions: FollowCameraOptions = {
-  position: new BABYLON.Vector3(0, 0, 0),
-  radius: 4.5,
 };
 
 function resolveLevel(): GameLevel {
@@ -58,7 +52,6 @@ export const createScene1 = async (engine: BABYLON.Engine) => {
   scene.sounds = createSounds(scene);
 
   const arcRotateCamera = new MyArcRotateCamera('arcRotateCamera', arcRotateCameraOptions, scene);
-  const followCamera = new MyFollowCamera('followCamera', followCameraOptions, scene);
 
   gameRoot.level = resolveLevel();
   gameRoot.player = new PlayerEntity(
@@ -76,16 +69,14 @@ export const createScene1 = async (engine: BABYLON.Engine) => {
   gameRoot.level.create(scene, gameRoot.player);
 
   arcRotateCamera.lockedTarget = gameRoot.player.mesh;
-  followCamera.lockedTarget = gameRoot.player.mesh;
+  arcRotateCamera.followTargetMovingCheck = () => {
+    const keys = gameRoot.controls?.keyStatus;
+    return Boolean(keys && (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD));
+  };
 
   scene.activeCamera = arcRotateCamera;
 
   createOptimizations(scene, hardwareScalingCapForTier(gameRoot.qualityTier));
-
-  scene.onBeforeRenderObservable.add(() => {
-    if (scene.activeCamera?.name === 'followCamera') return;
-    arcRotateCamera.moveToTarget();
-  });
 
   // football
   const mpObjects = [

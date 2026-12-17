@@ -11,9 +11,9 @@
 - Added interpolation for remote player transforms to reduce visible jitter.
 - Improved update handling to reduce abrupt remote snaps.
 
-3. Camera robustness (phase 1)
-- Added explicit automatic mode API for both follow and arc-rotate camera flows.
-- Kept wall-obstruction handling in follow camera.
+3. Camera robustness (phase 2)
+- Unified orbit and follow modes into one `MyArcRotateCamera` with a pure spring-arm module (`src/cameras/camera-rig.ts`); removed the separate `FollowCamera` and its jitter-prone wall-avoidance loop.
+- Spring arm probes the desired pose, pulls in immediately, tilts toward top-down when squeezed, and eases out with a clearance dwell/hysteresis; follow mode ignores camera triggers, manual drag suspends follow until the player moves, and editor edit mode suspends follow while free-camera editing bypasses the arm.
 
 4. Physics stability (phase 1)
 - Kept remote-player physics pre-step suspended for the entire interpolation window.

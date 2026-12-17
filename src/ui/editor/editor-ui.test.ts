@@ -170,6 +170,21 @@ describe('EditorUI', () => {
     expect(gizmoManager.scaleGizmoEnabled).toBe(false);
   });
 
+  it('setEditModeEnabled toggles editor mode on the active camera', () => {
+    const ui = createUi();
+    const setEditorMode = vi.fn();
+    const camera = { setEditorMode };
+    (ui as unknown as { scene: { getCameraByName: () => unknown } }).scene = {
+      getCameraByName: () => camera,
+    };
+
+    (ui as unknown as { setEditModeEnabled: (enabled: boolean) => void }).setEditModeEnabled(true);
+    expect(setEditorMode).toHaveBeenLastCalledWith(true);
+
+    (ui as unknown as { setEditModeEnabled: (enabled: boolean) => void }).setEditModeEnabled(false);
+    expect(setEditorMode).toHaveBeenLastCalledWith(false);
+  });
+
   it('updateMeshDetails formats attached transform values', () => {
     const ui = createUi();
     const mesh: GizmoMesh = {

@@ -43,6 +43,13 @@ export class EditorUI extends AbstractUI {
   private autoSaveTimer: ReturnType<typeof setInterval> | null = null;
 
   private setEditModeEnabled(enabled: boolean) {
+    const camera = (
+      this.scene as unknown as { getCameraByName?: (name: string) => unknown }
+    ).getCameraByName?.('arcRotateCamera') as
+      | { setEditorMode?: (enabled: boolean) => void }
+      | undefined;
+    camera?.setEditorMode?.(enabled);
+
     this.editorDiv.style.display = enabled ? 'flex' : 'none';
 
     if (enabled) {

@@ -23,28 +23,27 @@ export class GameSettingsUI extends AbstractUI {
   }
 
   toggleFollowCamera() {
-    const arcRotateCamera = this.scene.getCameraByName('arcRotateCamera');
-    const followCamera = this.scene.getCameraByName('followCamera');
+    const camera = this.scene.activeCamera as unknown as {
+      automaticCameraEnabled?: boolean;
+      followModeEnabled?: boolean;
+      setFollowMode?: (enabled: boolean) => void;
+    } | null;
+    if (!camera) return;
 
-    if (this.followCameraEnabled) {
-      followCamera?.storeState();
-      this.scene.activeCamera = arcRotateCamera;
-      arcRotateCamera?.restoreState();
+    const next = !this.followCameraEnabled;
+    if (typeof camera.setFollowMode === 'function') {
+      camera.setFollowMode(next);
     } else {
-      arcRotateCamera?.storeState();
-      this.scene.activeCamera = followCamera;
-      followCamera?.restoreState();
+      camera.followModeEnabled = next;
     }
 
-    this.followCameraEnabled = !this.followCameraEnabled;
-    this.followCameraCheckBox.checked = this.followCameraEnabled;
+    this.followCameraEnabled = next;
+    this.followCameraCheckBox.checked = next;
 
-    gameRoot.gameSettings.followCameraEnabled = this.followCameraEnabled;
+    gameRoot.gameSettings.followCameraEnabled = next;
     GameStorage.saveGameSettings(gameRoot.gameSettings);
 
-    this.automaticCameraCheckBox.checked =
-      (this.scene.activeCamera as { automaticCameraEnabled?: boolean }).automaticCameraEnabled ??
-      false;
+    this.automaticCameraCheckBox.checked = camera.automaticCameraEnabled ?? false;
 
     renderingCanvas.focus();
   }
