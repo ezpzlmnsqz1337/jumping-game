@@ -46,14 +46,17 @@ export const buildBoxFaceUVs = (
     let uDim: number;
     let vDim: number;
     if (face <= 1) {
+      // +Z / -Z: U runs along width (X), V along height (Y).
       uDim = width;
       vDim = height;
     } else if (face <= 3) {
-      uDim = depth;
-      vDim = height;
-    } else {
-      uDim = width;
+      // +X / -X: Babylon's box UVs run U along height (Y), V along depth (Z).
+      uDim = height;
       vDim = depth;
+    } else {
+      // +Y / -Y: U runs along depth (Z), V along width (X).
+      uDim = depth;
+      vDim = width;
     }
     return new BABYLON.Vector4(0, 0, Math.max(uDim / tile, 0.01), Math.max(vDim / tile, 0.01));
   });

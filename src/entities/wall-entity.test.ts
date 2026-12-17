@@ -11,9 +11,10 @@ describe('wall terrain face UVs', () => {
       bottom: [uvs[5].z, uvs[5].w],
     }).toEqual({
       front: [2, 3],
-      side: [1, 3],
-      top: [8 / 3, 4 / 3],
-      bottom: [8 / 3, 4 / 3],
+      // +X/-X faces use U along height and V along depth in Babylon's box UVs.
+      side: [3, 1],
+      top: [4 / 3, 8 / 3],
+      bottom: [4 / 3, 8 / 3],
     });
   });
 
@@ -22,8 +23,8 @@ describe('wall terrain face UVs', () => {
     expect([uvs[0].z, uvs[0].w, uvs[4].z, uvs[4].w]).toEqual([
       8 / 2.5,
       0.5 / 2.5,
-      8 / 2.5,
       4 / 2.5,
+      8 / 2.5,
     ]);
   });
 
