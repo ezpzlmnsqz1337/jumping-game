@@ -142,7 +142,7 @@ export const createSlide = (scene: BABYLON.Scene, level: GameLevel) => {
     scene,
     level,
     'box',
-    { width: 0.1, depth: 4, height: 6.5, friction: 0.1 },
+    { width: 0.1, depth: 4, height: 6.5, friction: 0.1, terrainUV: false },
     new BABYLON.Vector3(-49.95, 2.98, 5.79),
     new BABYLON.Quaternion(0.71, 0.0, 0.0, 0.7)
   );
@@ -154,7 +154,7 @@ export const createSlide = (scene: BABYLON.Scene, level: GameLevel) => {
     scene,
     level,
     'box',
-    { width: 0.1, depth: 4, height: 6.5, friction: 0.1 },
+    { width: 0.1, depth: 4, height: 6.5, friction: 0.1, terrainUV: false },
     new BABYLON.Vector3(-49.85, 2.83, 17.32),
     new BABYLON.Quaternion(0.71, 0.0, 0.0, 0.7)
   );

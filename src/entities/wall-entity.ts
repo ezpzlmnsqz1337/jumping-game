@@ -115,14 +115,15 @@ export class WallEntity extends GameEntity {
     this.textureVariant = normalizedVariant;
     this.opts = { ...opts, textureVariant: normalizedVariant };
 
+    const boxOptions =
+      this.opts.terrainUV === false
+        ? this.opts
+        : { ...this.opts, faceUV: buildBoxFaceUVs(this.opts, normalizedVariant) };
+
     let physicsShapeType: BABYLON.PhysicsShapeType;
     switch (type) {
       case 'box':
-        this.mesh = BABYLON.MeshBuilder.CreateBox(
-          'wall',
-          { ...this.opts, faceUV: buildBoxFaceUVs(this.opts, normalizedVariant) },
-          scene
-        );
+        this.mesh = BABYLON.MeshBuilder.CreateBox('wall', boxOptions, scene);
         physicsShapeType = BABYLON.PhysicsShapeType.BOX;
         break;
       case 'sphere':
@@ -138,11 +139,7 @@ export class WallEntity extends GameEntity {
         physicsShapeType = BABYLON.PhysicsShapeType.CYLINDER;
         break;
       default:
-        this.mesh = BABYLON.MeshBuilder.CreateBox(
-          'wall',
-          { ...this.opts, faceUV: buildBoxFaceUVs(this.opts, normalizedVariant) },
-          scene
-        );
+        this.mesh = BABYLON.MeshBuilder.CreateBox('wall', boxOptions, scene);
         physicsShapeType = BABYLON.PhysicsShapeType.BOX;
     }
 
@@ -188,7 +185,10 @@ export class WallEntity extends GameEntity {
     const isBox = this.wallType !== 'cylinder';
 
     if (isBox) {
-      if (variant === 'rock' || variant === 'red') {
+      if (this.opts.terrainUV === false) {
+        // Custom-textured panels (e.g. flags) keep plain 0..1 face UVs.
+        this.mesh.subdivide(1);
+      } else if (variant === 'rock' || variant === 'red') {
         // Box faces are ordered +Z, -Z, +X, -X (sides = 24 indices), then
         // +Y, -Y (floor faces = 12 indices). Keep two submeshes so each wall
         // costs two draw calls instead of one per face.
@@ -250,6 +250,7 @@ export class WallEntity extends GameEntity {
 
   private updateBoxUVs() {
     if (this.wallType === 'sphere' || this.wallType === 'cylinder') return;
+    if (this.opts.terrainUV === false) return;
     // Double-sided / wrapped boxes have extra vertices; leave their UVs alone
     // rather than writing the 24-vertex layout into a larger buffer.
     if (this.mesh.getTotalVertices() !== 24) return;
