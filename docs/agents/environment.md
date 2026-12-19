@@ -89,9 +89,9 @@ nvm use
 npm run test:ui:coverage
 ```
 
-## Chrome DevTools MCP (Visual Debugging)
+## Playwright MCP (Visual Debugging)
 
-The project exposes a Chrome DevTools MCP server the AI assistant can use to visually inspect the running application. This is the preferred way to debug UI issues, inspect the DOM, check console output, and verify visual state.
+OpenCode is configured with a global Playwright MCP server (`playwright` in `~/.config/opencode/opencode.json`; headless Chromium with an isolated profile). It is the preferred way to inspect the running application: navigate pages, inspect the DOM, capture screenshots, read console messages and verify visual state. There is no project-local MCP configuration; setup notes live in `homelab-ai/docs/browser-automation.md`.
 
 **Available URLs (must be running first):**
 
@@ -102,6 +102,5 @@ The project exposes a Chrome DevTools MCP server the AI assistant can use to vis
 
 **Usage:**
 
-- The AI assistant can use `chrome-devtools_*` tools to navigate pages, inspect elements, take screenshots, view console messages, and debug performance.
+- The AI assistant can use the Playwright browser tools to navigate pages, inspect elements, take screenshots, view console messages, and debug UI state.
 - Developers should always run the relevant dev server(s) before asking the AI to use visual debugging.
-- The MCP requires Google Chrome installed on the system. If unavailable, the tools will fail with a `Could not find Google Chrome executable` error.

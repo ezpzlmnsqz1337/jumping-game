@@ -67,7 +67,7 @@ Open your browser to the local Vite URL (typically `http://localhost:5173`) to p
 
 - `npm run dev` - Starts the Vite development server.
 - `npm run build` - Builds the client for production.
-- `npm run build:server` - Builds the multiplayer server.
+- `cd multiplayer-server && npm run build` - Builds the multiplayer server (also run by `npm run build:all`).
 - `npm run build:all` - Builds both the client and the server.
 - `npm run start:server` - Starts the multiplayer server.
 - `npm run test:ui` - Runs unit tests using Vitest.
@@ -76,6 +76,7 @@ Open your browser to the local Vite URL (typically `http://localhost:5173`) to p
 - `npm run lint:css` - Lints the UI stylesheets with Stylelint.
 - `npm run format:check` - Checks formatting without writing files.
 - `npm run typecheck` - Type-checks the client with `tsc --noEmit`.
+- `npm run deploy:homelab` - Builds the container image and deploys it to the hosting VM via `deploy.sh`.
 
 ## Contributing
 

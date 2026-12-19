@@ -51,7 +51,7 @@
 - Color/nickname change detection loop in player sync identified (reduced player mesh recreate cycles).
 
 11. Dev tooling infrastructure
-- Added Chrome DevTools MCP integration for visual debugging (Chromium installed via apt).
+- Browser automation for visual debugging via the global Playwright MCP (`playwright` server, headless Chromium; see `homelab-ai/docs/browser-automation.md`).
 - Moved opencode.json configuration to `~/.config/opencode/` (out of project root).
 - Fixed all ESLint errors (unused catch bindings, `any` casts).
 - Formatted all source files with Prettier.
@@ -66,6 +66,10 @@
 - Split editor level summary from single line into individual rows (name, walls, triggers).
 - Fixed PlayerInfoUI checkbox/F2 desync — `toggle()` now syncs game-settings checkbox; `show()` updates internal `enabled` flag.
 - Fixed collision toggle checkbox staying checked in single-player — now toggles `player.collisionEnabled` directly when `multiplayer` is absent.
+
+13. Visuals and audio polish
+- Replaced placeholder wall textures with Poly Haven CC0 grass/rock/wood terrain (diffuse + normal maps, world-scaled tiling); fixed box face UV axes and kept flag-panel UVs untiled.
+- Added generated jump/landing/wall-hit sounds, surface-specific landing and wall-hit audio, and surface-tinted landing dust.
 
 ## Next Priorities
 

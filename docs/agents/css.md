@@ -10,7 +10,7 @@ CSS is a critical part of UX. Treat it with the same discipline as TypeScript.
 
 ## Design Token System
 
-Tokens are defined in `src/style.css` on `body`. Always use tokens — never hardcode values.
+Tokens are defined in `src/style.css` on `html, body`. Always use tokens — never hardcode values.
 
 ### Color Tokens
 
@@ -77,11 +77,7 @@ This is the single biggest issue in the codebase today. Hardcoded values are fou
 | File | Value | Should Be |
 |---|---|---|
 | `editor.css` | `top: 11rem` | Token or documented spacing value |
-| `editor.css` | `max-width: 15rem` | `--size-editor-info-max-width` token |
-| `editor.css` | `width: 5rem` (label) | Token for label width |
-| `chat.css` | `bottom: 7rem` | Token or documented spacing — clears player-info HUD |
-| `chat.css` responsive | `bottom: 11rem` | Token or documented spacing |
-| `nickname input` in lobby | `border: 0.2rem solid` | `var(--border-width-thick)` (0.2rem ≈ 3.2px vs token's 2px) |
+| `nickname input` in `lobby.css` | `border: 0.2rem solid` | `var(--border-width-thick)` (0.2rem ≈ 3.2px vs token's 2px) |
 
 ### 2. No Magic Numbers
 
@@ -261,10 +257,9 @@ Each UI module's CSS file should follow this structure:
   - Alphabetical property order (auto-fixable with `npm run lint:css:fix`)
   - No duplicate selectors
   - No `!important`
-  - No `id` selectors
   - No named colors
-  - Relative units (`rem`, `em`, `%`, `vh`, `vw`, `fr`)
-- Run `npm run lint:css` to check — CI runs this on every pull request.
+  - Allowed unit list (`rem`, `em`, `%`, `vh`, `vw`, `fr`, plus `px`, `s`, `ms`, `deg`)
+- Run `npm run lint:css` to check — CI runs it in the `format` job. No `id` selectors remains a review convention (not lint-enforced).
 
 ---
 

@@ -81,7 +81,7 @@ Yes. Tell the feature-lead which phases to skip (e.g., "skip architecture, just 
 Yes. @mention any subagent like `@team-reviewer review these changes` to use them outside the full workflow.
 
 **How do I modify the agents?**
-Edit the markdown files in `.opencode/agents/`. Restart OpenCode after changes.
+Edit the markdown files in `.opencode/agents/`. Agent config reloads on save.
 
 **What if the developer makes changes the reviewer flags?**
 The feature-lead will delegate back to the developer for fixes before moving to QA.

@@ -4,7 +4,7 @@ All code is linted with ESLint 9 and formatted with Prettier 3.
 
 # Testing And Coverage
 
-Client/UI tests use Vitest with jsdom.
+Client tests use Vitest with jsdom (tests live in `src/**/*.test.ts`).
 Server tests use Mocha in `multiplayer-server`.
 
 ## Commands
@@ -80,19 +80,20 @@ npm test
 
 ## CI/CD
 
-GitHub Actions workflow automatically lints, checks formatting, builds, and tests on every push and PR.
+GitHub Actions workflow automatically lints, checks formatting, builds, and tests on pushes and PRs to `main` and `develop`.
 
 Workflow jobs are separated for clarity and faster feedback:
 
 - `lint` (root + server)
-- `format` (root + server)
-- `typecheck` (root + server)
+- `format` (root + server + `npm run lint:css`)
 - `build` (depends on `lint` and `format`)
 - `test` (depends on `lint` and `format`)
 
-Current CI test coverage includes:
+There is no CI `typecheck` job; run `npm run typecheck` and `cd multiplayer-server && npm run typecheck` locally.
 
-- Root UI tests: `npm run test:ui`
+Current CI test steps include:
+
+- Root tests: `npm run test:ui`
 - Server tests: `cd multiplayer-server && npm test`
 
 Server tests are enforced (not `continue-on-error`).

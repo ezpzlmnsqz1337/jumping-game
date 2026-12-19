@@ -9,7 +9,7 @@
     "test:ui": "vitest run",
     "test:ui:coverage": "vitest run --coverage",
     "test:ui:watch": "vitest",
-    "build:server": "bash -c ./build-server.sh",
+    "build:server": "npm run build --prefix multiplayer-server",
     "build:watch": "vite build --watch",
     "build:all": "bash -c ./build-all.sh",
     "start:server": "nvm use && cd multiplayer-server && npm run start",

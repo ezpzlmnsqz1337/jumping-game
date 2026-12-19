@@ -1,29 +1,35 @@
-# Welcome to Colyseus!
+# Multiplayer Server
 
-This project has been created using [⚔️ `create-colyseus-app`](https://github.com/colyseus/create-colyseus-app/) - an npm init template for kick starting a Colyseus project in TypeScript.
+Colyseus 0.15 backend for jumping-game, built from the `create-colyseus-app` template.
 
-[Documentation](http://docs.colyseus.io/)
+## Usage
 
-## :crossed_swords: Usage
+From `multiplayer-server/`:
 
+```bash
+npm install
+npm start        # tsx watch src/index.ts (dev)
+npm run build    # clean + tsc -> build/index.js
+npm test         # mocha + tsx
+npm run lint
+npm run format:check
+npm run typecheck
 ```
-npm start
-```
+
+The server listens on port **13370** (see `src/index.ts`) and serves the built client from `../dist` (written by the root `npm run build`).
 
 ## Structure
 
-- `index.ts`: main entry point, register an empty room handler and attach [`@colyseus/monitor`](https://github.com/colyseus/colyseus-monitor)
-- `src/rooms/MyRoom.ts`: an empty room handler for you to implement your logic
-- `src/rooms/schema/MyRoomState.ts`: an empty schema used on your room's state.
-- `loadtest/example.ts`: scriptable client for the loadtest tool (see `npm run loadtest`)
-- `package.json`:
-    - `scripts`:
-        - `npm start`: runs `ts-node-dev index.ts`
-        - `npm test`: runs mocha test suite
-        - `npm run loadtest`: runs the [`@colyseus/loadtest`](https://github.com/colyseus/colyseus-loadtest/) tool for testing the connection, using the `loadtest/example.ts` script.
-- `tsconfig.json`: TypeScript configuration file
+- `src/index.ts` — entry point; starts the Colyseus server on port 13370.
+- `src/app.config.ts` — registers room `my_room` → `MyRoom`, serves `GET /` (built client) and `GET /api/levels`, mounts `/colyseus` monitor, and `/pg` playground (non-production only).
+- `src/rooms/MyRoom.ts` — room logic: max 4 clients, server-authoritative speed/correction validation, chat, run times.
+- `src/rooms/schema/MyRoomState.ts` — replicated state schema (`MyRoomState`, `Player`, `ChatMessage`, `TimeEntry`).
+- `test/MyRoom_test.ts` — Mocha tests.
+- `loadtest/example.ts` — scriptable client for `npm run loadtest`.
+- `tsconfig.json` — TypeScript config (outputs to `build/`).
 
+Production deploys use the repo-root `Dockerfile` (builds client + server, runs `node /app/build/index.js`) and `deployment/quadlet/jumping-game.container` (publishes host port 8081 → container 13370).
 
 ## License
 
-MIT
+UNLICENSED (see `package.json`).
